@@ -1,0 +1,40 @@
+# Representative search queries for the latency benchmark: "<team>|<query>".
+# Blank lines and lines starting with '#' are ignored. Teams match config/access_policy.yaml.
+hr|How many days of annual leave do employees get?
+hr|How many unused leave days can be carried over, and until when?
+hr|What is the salary range for Band C?
+hr|How long does HR have to complete an investigation?
+hr|How soon must a lost laptop be reported?
+hr|What is the daily meal allowance for domestic travel?
+hr|What are the stages of the disciplinary process?
+hr|How long does a Performance Improvement Plan last?
+hr|What is the notice period for a confirmed people manager?
+hr|How much of my degree tuition does the Company pay?
+hr|What is the retirement match?
+hr|How many counselling sessions does the EAP offer?
+finance|What is the daily meal allowance for international travel?
+finance|Who must approve a 7,500 USD purchase?
+finance|How long must financial records be kept?
+finance|When can I fly business class?
+finance|How quickly must a Severity 1 incident be acknowledged?
+finance|What is the salary range for Band C?
+finance|How often are laptops replaced?
+finance|What is the on-call allowance?
+finance|How much is the referral bonus and when is it paid?
+finance|What relocation lump sum applies to an international move?
+general|What are the office hours?
+general|How soon must a conflict of interest be declared?
+general|How long must passwords be?
+general|How many paid holidays does the company observe in 2026?
+general|How many days a year can I work from another country?
+general|How much is the home office stipend?
+general|Where is the assembly point at the Pune office?
+general|What data classification applies to compensation data?
+general|What does the Singapore office provide instead of a cafeteria?
+general|How many paid volunteering days are there?
+general|How soon must a new manager complete Manager Essentials training?
+general|What severance applies in a restructuring?
+general|When does a Severity 1 incident escalate if no one acknowledges it?
+general|How long is probation for someone who joins as a people manager?
+general|What is the company's policy on pets in the office?
+general|Does the Company offer stock options?

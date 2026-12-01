@@ -1,0 +1,5 @@
+# Access_Policy: Team -> Team_Tags that Team may see.
+# Visibility depends only on this mapping and a Document's team tag.
+hr: [hr, all]
+finance: [finance, all]
+general: [all]

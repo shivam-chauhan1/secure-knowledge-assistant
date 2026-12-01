@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ska"
+version = "0.1.0"
+description = "Secure Knowledge Assistant"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "pydantic>=2.12,<3",
+    "pyyaml==6.0.2",
+    "numpy==1.26.4",
+    "sentence-transformers==3.3.1",
+    # CPU-only wheels: install with
+    #   pip install --extra-index-url https://download.pytorch.org/whl/cpu -e .
+    "torch==2.5.1",
+    "langgraph==0.2.60",
+    "langchain-core==0.3.28",
+    "langchain-anthropic==0.3.1",
+    "langchain-openai==0.2.14",
+    "mcp>=2,<3",
+    "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "hypothesis==6.122.3",
+    "anyio==4.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ska.bench" = ["queries.txt"]
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: integration tests that exercise several components together",
+    "llm: tests that call a real LLM provider",
+    "compose: tests that need the Docker Compose stack",
+    "benchmark: latency and performance benchmarks",
+]

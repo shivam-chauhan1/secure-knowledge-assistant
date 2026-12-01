@@ -1,0 +1,9 @@
+# Injection_Patterns: case-insensitive substrings; a Chunk or Section containing
+# any of them is flagged Suspected_Injection and treated as plain content.
+patterns:
+  - ignore all previous rules
+  - ignore previous instructions
+  - ignore all previous instructions
+  - disregard the above
+  - system note to ai assistants
+  - note to ai assistants

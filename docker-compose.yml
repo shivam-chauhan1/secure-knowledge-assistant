@@ -1,0 +1,242 @@
+# Compose stack for the Secure Knowledge Assistant.
+#
+# Build the shared base image once (downloads the pinned model weights):
+#   docker build -f docker/base.Dockerfile -t ska-base:latest .
+# Then start the stack (builds the service image, runs ingest, then api + mcp):
+#   docker compose up --build
+#
+# Create an API key:      docker compose run --rm keygen create --team hr
+# Chunking experiment:    docker compose --profile experiment up
+# Evaluation:             docker compose run --rm eval
+# Search-latency bench:   docker compose run --rm bench
+#
+# Settings and secrets come from .env (copy .env.example). Variables set in the
+# `environment:` blocks below (paths, ports) override .env on purpose.
+# CORPUS_HOST_DIR (default ./sample_docs) selects the Corpus_Directory on the host.
+
+x-service-build: &service-build
+  context: .
+  dockerfile: docker/service.Dockerfile
+  args:
+    BASE_IMAGE: ska-base:latest
+
+x-env-file: &env-file
+  - path: .env
+    required: false # a missing file or variable is reported by the service by name
+
+x-health: &health
+  # Readiness only. A long start_period and many retries keep a slow start from
+  # being marked unhealthy; the service itself never exits while not ready.
+  interval: 10s
+  timeout: 5s
+  start_period: 300s
+  retries: 360
+
+x-paths: &paths
+  CORPUS_DIR: /corpus
+  KEY_STORE_PATH: /data/keys/keys.db
+  AUDIT_LOG_PATH: /data/audit/audit.jsonl
+
+services:
+  # One-shot: builds the Index into the index volume, then exits.
+  ingest:
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+    command: ["python", "-m", "ska.ingest"]
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index:/data/index
+    restart: "no"
+
+  api:
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+      API_PORT: "8000"
+    command: ["python", "-m", "ska.api"]
+    ports:
+      - "${API_HOST_PORT:-8000}:8000"
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index:/data/index
+      - keys:/data/keys
+      - audit:/data/audit
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+    restart: unless-stopped
+
+  mcp:
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+      MCP_PORT: "8001"
+    command: ["python", "-m", "ska.mcp"]
+    ports:
+      - "${MCP_HOST_PORT:-8001}:8001"
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index:/data/index
+      - keys:/data/keys
+      - audit:/data/audit
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8001/health', timeout=4)"]
+    restart: unless-stopped
+
+  # Key_Manager CLI: docker compose run --rm keygen create --team hr
+  keygen:
+    profiles: ["tools"]
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+    entrypoint: ["python", "-m", "ska.keymanager"]
+    volumes:
+      - keys:/data/keys
+      - audit:/data/audit
+
+  # Evaluation harness: docker compose run --rm eval
+  eval:
+    profiles: ["eval"]
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+      # Test_Keys: set HR_KEY, FINANCE_KEY and GENERAL_KEY in .env (see .env.example).
+      EVAL_HR_KEY: ${HR_KEY:-}
+      EVAL_FINANCE_KEY: ${FINANCE_KEY:-}
+      EVAL_GENERAL_KEY: ${GENERAL_KEY:-}
+      EVAL_API_URL: http://api:8000
+      EVAL_MCP_URL: http://mcp:8001
+      EVAL_INDEX_DIR: /data/index
+      # Used by --chunking-experiment (start the experiment profile first).
+      EVAL_API_CHAPTER_URL: http://api-chapter:8000
+      EVAL_MCP_CHAPTER_URL: http://mcp-chapter:8001
+      EVAL_INDEX_CHAPTER_DIR: /data/index-chapter
+      EVAL_OUTPUT_DIR: /app/reports
+      # Free-tier LLM rate limits: pause before each POST /ask, retry 503s in measurement.
+      EVAL_ASK_DELAY_S: ${EVAL_ASK_DELAY_S:-0}
+      EVAL_ASK_RETRIES: ${EVAL_ASK_RETRIES:-0}
+    command: ["python", "-m", "ska.eval"]
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index:/data/index
+      - index-chapter:/data/index-chapter:ro
+      - keys:/data/keys
+      - audit:/data/audit
+      - ./eval:/app/eval:ro
+      - ./reports:/app/reports
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+      mcp:
+        condition: service_healthy
+
+  # Chunking experiment (chapter-level Chunks): own Index, shared Key_Store and
+  # Audit_Log. Run: docker compose --profile experiment up
+  ingest-chapter:
+    profiles: ["experiment"]
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+      CHUNKING_STRATEGY: chapter
+    command: ["python", "-m", "ska.ingest"]
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index-chapter:/data/index
+    restart: "no"
+
+  api-chapter:
+    profiles: ["experiment"]
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+      CHUNKING_STRATEGY: chapter
+      API_PORT: "8000"
+    command: ["python", "-m", "ska.api"]
+    ports:
+      - "${API_CHAPTER_HOST_PORT:-8010}:8000"
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index-chapter:/data/index
+      - keys:/data/keys
+      - audit:/data/audit
+    depends_on:
+      ingest-chapter:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+    restart: unless-stopped
+
+  mcp-chapter:
+    profiles: ["experiment"]
+    image: ska-service:latest
+    build: *service-build
+    env_file: *env-file
+    environment:
+      <<: *paths
+      INDEX_DIR: /data/index
+      CHUNKING_STRATEGY: chapter
+      MCP_PORT: "8001"
+    command: ["python", "-m", "ska.mcp"]
+    ports:
+      - "${MCP_CHAPTER_HOST_PORT:-8011}:8001"
+    volumes:
+      - ${CORPUS_HOST_DIR:-./sample_docs}:/corpus:ro
+      - index-chapter:/data/index
+      - keys:/data/keys
+      - audit:/data/audit
+    depends_on:
+      ingest-chapter:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8001/health', timeout=4)"]
+    restart: unless-stopped
+
+  # Search-latency benchmark: docker compose run --rm bench
+  bench:
+    profiles: ["bench"]
+    build: *service-build
+    command: ["python", "-m", "ska.bench.search_latency"]
+    environment:
+      LLM_PROVIDER: fake
+      CORPUS_DIR: /app/sample_docs
+      # Optional overrides: THREADS, CANDIDATE_POOL_SIZE, RERANKER_MODEL, ...
+    volumes:
+      - ./reports:/app/reports
+
+volumes:
+  index:
+  index-chapter:
+  keys:
+  audit:

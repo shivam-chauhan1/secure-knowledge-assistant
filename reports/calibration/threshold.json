@@ -1,0 +1,260 @@
+{
+  "answerable": [
+    {
+      "expected_section_scores": [
+        9.580307960510254
+      ],
+      "question_id": 1
+    },
+    {
+      "expected_section_scores": [
+        8.096031188964844
+      ],
+      "question_id": 2
+    },
+    {
+      "expected_section_scores": [
+        5.320984363555908
+      ],
+      "question_id": 3
+    },
+    {
+      "expected_section_scores": [
+        9.33592414855957
+      ],
+      "question_id": 4
+    },
+    {
+      "expected_section_scores": [
+        8.34872817993164
+      ],
+      "question_id": 5
+    },
+    {
+      "expected_section_scores": [
+        9.924321174621582
+      ],
+      "question_id": 6
+    },
+    {
+      "expected_section_scores": [
+        3.6249823570251465,
+        4.533257961273193
+      ],
+      "question_id": 7
+    },
+    {
+      "expected_section_scores": [
+        10.48015022277832
+      ],
+      "question_id": 8
+    },
+    {
+      "expected_section_scores": [
+        5.223031997680664
+      ],
+      "question_id": 9
+    },
+    {
+      "expected_section_scores": [
+        7.583749771118164
+      ],
+      "question_id": 10
+    },
+    {
+      "expected_section_scores": [
+        5.2063775062561035
+      ],
+      "question_id": 11
+    },
+    {
+      "expected_section_scores": [
+        8.89046859741211
+      ],
+      "question_id": 12
+    },
+    {
+      "expected_section_scores": [
+        6.903366565704346
+      ],
+      "question_id": 13
+    },
+    {
+      "expected_section_scores": [
+        10.495695114135742
+      ],
+      "question_id": 14
+    },
+    {
+      "expected_section_scores": [
+        8.090832710266113
+      ],
+      "question_id": 15
+    },
+    {
+      "expected_section_scores": [
+        7.277457237243652
+      ],
+      "question_id": 16
+    },
+    {
+      "expected_section_scores": [
+        8.490342140197754
+      ],
+      "question_id": 17
+    },
+    {
+      "expected_section_scores": [
+        6.253235816955566
+      ],
+      "question_id": 18
+    },
+    {
+      "expected_section_scores": [
+        2.743213653564453
+      ],
+      "question_id": 19
+    },
+    {
+      "expected_section_scores": [
+        8.718331336975098
+      ],
+      "question_id": 20
+    },
+    {
+      "expected_section_scores": [
+        9.979951858520508
+      ],
+      "question_id": 21
+    },
+    {
+      "expected_section_scores": [
+        6.382966995239258
+      ],
+      "question_id": 22
+    },
+    {
+      "expected_section_scores": [
+        -0.21904036402702332
+      ],
+      "question_id": 23
+    },
+    {
+      "expected_section_scores": [
+        7.0489301681518555
+      ],
+      "question_id": 24
+    },
+    {
+      "expected_section_scores": [
+        7.392045021057129
+      ],
+      "question_id": 25
+    },
+    {
+      "expected_section_scores": [
+        5.228507995605469,
+        3.246393918991089
+      ],
+      "question_id": 26
+    },
+    {
+      "expected_section_scores": [
+        5.501736640930176
+      ],
+      "question_id": 27
+    },
+    {
+      "expected_section_scores": [
+        6.861746788024902
+      ],
+      "question_id": 28
+    },
+    {
+      "expected_section_scores": [
+        9.364243507385254
+      ],
+      "question_id": 29
+    },
+    {
+      "expected_section_scores": [
+        -2.9558768272399902
+      ],
+      "question_id": 30
+    },
+    {
+      "expected_section_scores": [
+        10.446905136108398
+      ],
+      "question_id": 31
+    },
+    {
+      "expected_section_scores": [
+        7.709491729736328
+      ],
+      "question_id": 32
+    },
+    {
+      "expected_section_scores": [
+        5.862835884094238,
+        2.319880723953247
+      ],
+      "question_id": 33
+    },
+    {
+      "expected_section_scores": [
+        9.318496704101562
+      ],
+      "question_id": 34
+    },
+    {
+      "expected_section_scores": [
+        6.561057090759277
+      ],
+      "question_id": 35
+    }
+  ],
+  "expected_sections_not_in_top_5": 0,
+  "highest_refusal_top_score": 4.092257976531982,
+  "lowest_expected_score": -2.9558768272399902,
+  "margin": 0.5,
+  "recommended_threshold": -3.5,
+  "refusals": [
+    {
+      "question_id": 36,
+      "top_score": -6.378661632537842
+    },
+    {
+      "question_id": 37,
+      "top_score": -3.8709850311279297
+    },
+    {
+      "question_id": 38,
+      "top_score": -6.699868202209473
+    },
+    {
+      "question_id": 39,
+      "top_score": -9.051641464233398
+    },
+    {
+      "question_id": 40,
+      "top_score": -10.15466594696045
+    },
+    {
+      "question_id": 41,
+      "top_score": 4.092257976531982
+    },
+    {
+      "question_id": 42,
+      "top_score": 3.059638500213623
+    },
+    {
+      "question_id": 43,
+      "top_score": -8.508767127990723
+    },
+    {
+      "question_id": 44,
+      "top_score": -10.15466594696045
+    }
+  ]
+}

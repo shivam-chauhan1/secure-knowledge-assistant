@@ -1,0 +1,8 @@
+# Force LF so containers run on Windows checkouts.
+Dockerfile text eol=lf
+Dockerfile.* text eol=lf
+*.dockerfile text eol=lf
+*.sh text eol=lf
+docker-entrypoint* text eol=lf
+# Corpus files (sample_docs/) intentionally use Git's default handling,
+# so CRLF checkouts are exercised.

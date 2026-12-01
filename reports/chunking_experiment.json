@@ -1,0 +1,914 @@
+{
+  "all_questions": {
+    "chapter": [
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "26-frequently-asked-questions"
+          ],
+          [
+            "all-employee-handbook",
+            "5-remote-and-hybrid-working"
+          ]
+        ],
+        "hit": true,
+        "question_id": 15,
+        "ranks": [
+          2
+        ],
+        "reasons": [
+          "missing Required_Fact regex 'People\\\\s+team'"
+        ]
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": false,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "26-frequently-asked-questions"
+          ]
+        ],
+        "hit": false,
+        "question_id": 16,
+        "ranks": [
+          "missing"
+        ],
+        "reasons": [
+          "Citation_Requirement 1 not met"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "6-performance-management"
+          ]
+        ],
+        "hit": true,
+        "question_id": 17,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "7-learning-and-development"
+          ]
+        ],
+        "hit": true,
+        "question_id": 18,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": false,
+        "cited": [],
+        "hit": false,
+        "question_id": 19,
+        "ranks": [
+          "missing"
+        ],
+        "reasons": [
+          "answered with the Standard_Refusal",
+          "missing Required_Fact regex '100\\\\s*%'",
+          "missing Required_Fact regex '5\\\\s*%'",
+          "missing Required_Fact regex 'immediate'",
+          "missing Required_Fact regex 'probation'",
+          "Citation_Requirement 1 not met"
+        ]
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "8-benefits-and-wellbeing"
+          ]
+        ],
+        "hit": true,
+        "question_id": 20,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b5100\\\\b'"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "9-equipment-and-workspace"
+          ]
+        ],
+        "hit": true,
+        "question_id": 21,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "10-health-safety-and-wellbeing-at-work"
+          ]
+        ],
+        "hit": true,
+        "question_id": 22,
+        "ranks": [
+          2
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "11-information-security-and-data-privacy"
+          ]
+        ],
+        "hit": true,
+        "question_id": 23,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "19-on-call-and-out-of-hours-support"
+          ]
+        ],
+        "hit": true,
+        "question_id": 24,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b4\\\\s+hours'",
+          "missing Required_Fact regex '\\\\b2\\\\s+hours'"
+        ]
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": false,
+        "cited": [],
+        "hit": false,
+        "question_id": 25,
+        "ranks": [
+          "missing"
+        ],
+        "reasons": [
+          "answered with the Standard_Refusal",
+          "missing Required_Fact regex '1,?500'",
+          "missing Required_Fact regex 'probation'",
+          "Citation_Requirement 1 not met"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "21-relocation-and-business-travel"
+          ]
+        ],
+        "hit": true,
+        "question_id": 26,
+        "ranks": [
+          1,
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "22-office-guides"
+          ],
+          [
+            "all-employee-handbook",
+            "8-benefits-and-wellbeing"
+          ]
+        ],
+        "hit": true,
+        "question_id": 27,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "23-culture-events-and-community"
+          ]
+        ],
+        "hit": true,
+        "question_id": 28,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "24-a-guide-for-people-managers"
+          ]
+        ],
+        "hit": true,
+        "question_id": 29,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "18-leaving-the-company"
+          ]
+        ],
+        "hit": false,
+        "question_id": 30,
+        "ranks": [
+          "missing"
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-incident-runbook",
+            "post-incident-review"
+          ]
+        ],
+        "hit": true,
+        "question_id": 31,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": false,
+        "cited": [],
+        "hit": false,
+        "question_id": 32,
+        "ranks": [
+          "missing"
+        ],
+        "reasons": [
+          "answered with the Standard_Refusal",
+          "missing Required_Fact regex '\\\\b90\\\\s+days'",
+          "Citation_Requirement 1 not met"
+        ]
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": false,
+        "cited": [
+          [
+            "all-it-security-handbook",
+            "devices"
+          ],
+          [
+            "all-employee-handbook",
+            "26-frequently-asked-questions"
+          ]
+        ],
+        "hit": false,
+        "question_id": 33,
+        "ranks": [
+          1,
+          "missing"
+        ],
+        "reasons": [
+          "Citation_Requirement 2 not met"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "3-employment-basics"
+          ]
+        ],
+        "hit": true,
+        "question_id": 34,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-incident-runbook",
+            "escalation"
+          ]
+        ],
+        "hit": true,
+        "question_id": 35,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b(5|five)\\\\s+minutes'"
+        ]
+      }
+    ],
+    "subsection": [
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "5-3-working-from-another-location"
+          ],
+          [
+            "all-employee-handbook",
+            "26-1-working-arrangements"
+          ]
+        ],
+        "hit": true,
+        "question_id": 15,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex 'People\\\\s+team'"
+        ]
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "5-4-home-office-support"
+          ]
+        ],
+        "hit": true,
+        "question_id": 16,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '30\\\\s*USD|\\\\$\\\\s*30|USD\\\\s*30'"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "6-6-performance-improvement-plans"
+          ]
+        ],
+        "hit": true,
+        "question_id": 17,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "7-4-tuition-support-for-degrees"
+          ]
+        ],
+        "hit": true,
+        "question_id": 18,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "8-3-retirement-savings"
+          ]
+        ],
+        "hit": true,
+        "question_id": 19,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex 'immediate'",
+          "missing Required_Fact regex 'probation'"
+        ]
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "8-5-employee-assistance-programme"
+          ]
+        ],
+        "hit": true,
+        "question_id": 20,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b5100\\\\b'"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "9-2-laptop-refresh"
+          ]
+        ],
+        "hit": true,
+        "question_id": 21,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "22-2-pune-office"
+          ],
+          [
+            "all-employee-handbook",
+            "10-3-assembly-points"
+          ]
+        ],
+        "hit": true,
+        "question_id": 22,
+        "ranks": [
+          2
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "11-5-data-classification"
+          ]
+        ],
+        "hit": true,
+        "question_id": 23,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "19-4-on-call-allowance"
+          ]
+        ],
+        "hit": true,
+        "question_id": 24,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b4\\\\s+hours'",
+          "missing Required_Fact regex '\\\\b2\\\\s+hours'"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "20-3-the-referral-programme"
+          ]
+        ],
+        "hit": true,
+        "question_id": 25,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "21-2-relocation-package"
+          ],
+          [
+            "all-employee-handbook",
+            "21-3-repayment"
+          ]
+        ],
+        "hit": true,
+        "question_id": 26,
+        "ranks": [
+          1,
+          2
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "8-6-cafeteria-and-refreshments"
+          ],
+          [
+            "all-employee-handbook",
+            "22-3-singapore-office"
+          ]
+        ],
+        "hit": true,
+        "question_id": 27,
+        "ranks": [
+          2
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "23-5-volunteering"
+          ]
+        ],
+        "hit": true,
+        "question_id": 28,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "24-2-manager-essentials-training"
+          ]
+        ],
+        "hit": true,
+        "question_id": 29,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "18-8-redundancy-and-restructuring"
+          ]
+        ],
+        "hit": true,
+        "question_id": 30,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "19-8-after-the-incident"
+          ],
+          [
+            "all-incident-runbook",
+            "post-incident-review"
+          ]
+        ],
+        "hit": true,
+        "question_id": 31,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "3-6-notice-periods"
+          ]
+        ],
+        "hit": true,
+        "question_id": 32,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": false,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "26-3-security-and-safety"
+          ]
+        ],
+        "hit": true,
+        "question_id": 33,
+        "ranks": [
+          3,
+          5
+        ],
+        "reasons": [
+          "Citation_Requirement 1 not met",
+          "Citation_Requirement 2 not met"
+        ]
+      },
+      {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "3-5-probation"
+          ],
+          [
+            "all-employee-handbook",
+            "26-4-people-processes"
+          ],
+          [
+            "all-employee-handbook",
+            "27-4-appendix-d-quick-reference-of-key-numbers"
+          ]
+        ],
+        "hit": true,
+        "question_id": 34,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-incident-runbook",
+            "escalation"
+          ],
+          [
+            "all-employee-handbook",
+            "19-3-response-commitments"
+          ]
+        ],
+        "hit": true,
+        "question_id": 35,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b(5|five)\\\\s+minutes'"
+        ]
+      }
+    ]
+  },
+  "generated_at": "2026-12-01T15:08:29.064224+00:00",
+  "manifest_check": {
+    "chapter": {
+      "chunking_strategy": "chapter",
+      "counts": {
+        "chunks": 68,
+        "dimensions": 384,
+        "documents": 11,
+        "sections": 264
+      },
+      "embedder_id": "BAAI/bge-small-en-v1.5",
+      "embedder_revision": "main",
+      "fingerprint": "4b4f0f5b169f3c9cb30b0f98f92a95005196674c2279596e3248576f4331d899",
+      "manifest_version": 1,
+      "reranker_id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "reranker_revision": "main",
+      "threads": 0
+    },
+    "only_chunking_strategy_differs": true,
+    "subsection": {
+      "chunking_strategy": "subsection",
+      "counts": {
+        "chunks": 237,
+        "dimensions": 384,
+        "documents": 11,
+        "sections": 264
+      },
+      "embedder_id": "BAAI/bge-small-en-v1.5",
+      "embedder_revision": "main",
+      "fingerprint": "db8b63b3c8e47f8ac74d9f8076b86d636f2796376b059ad44cfcdd557744e060",
+      "manifest_version": 1,
+      "reranker_id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "reranker_revision": "main",
+      "threads": 0
+    }
+  },
+  "per_question": {
+    "31": {
+      "chapter": {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-incident-runbook",
+            "post-incident-review"
+          ]
+        ],
+        "hit": true,
+        "question_id": 31,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      },
+      "subsection": {
+        "answer_passed": true,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-employee-handbook",
+            "19-8-after-the-incident"
+          ],
+          [
+            "all-incident-runbook",
+            "post-incident-review"
+          ]
+        ],
+        "hit": true,
+        "question_id": 31,
+        "ranks": [
+          1
+        ],
+        "reasons": []
+      }
+    },
+    "35": {
+      "chapter": {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-incident-runbook",
+            "escalation"
+          ]
+        ],
+        "hit": true,
+        "question_id": 35,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b(5|five)\\\\s+minutes'"
+        ]
+      },
+      "subsection": {
+        "answer_passed": false,
+        "citation_correct": true,
+        "cited": [
+          [
+            "all-incident-runbook",
+            "escalation"
+          ],
+          [
+            "all-employee-handbook",
+            "19-3-response-commitments"
+          ]
+        ],
+        "hit": true,
+        "question_id": 35,
+        "ranks": [
+          1
+        ],
+        "reasons": [
+          "missing Required_Fact regex '\\\\b(5|five)\\\\s+minutes'"
+        ]
+      }
+    }
+  },
+  "questions": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "strategies": {
+    "chapter": {
+      "chunking_strategy": "chapter",
+      "citation_accuracy": 0.7619047619047619,
+      "hit_at_5_share": 0.7142857142857143,
+      "questions": 21
+    },
+    "subsection": {
+      "chunking_strategy": "subsection",
+      "citation_accuracy": 0.9523809523809523,
+      "hit_at_5_share": 1.0,
+      "questions": 21
+    }
+  }
+}
